@@ -1,0 +1,21 @@
+services:
+    app:
+        image: php:8.4-apache
+        ports:
+            - "8000:80"
+        volumes:
+            - .:/var/www/html
+        environment:
+            - APACHE_DOCUMENT_ROOT=/var/www/html/public
+        depends_on:
+            - mysql
+
+    mysql:
+        image: 'mysql:8.0'
+        ports:
+            - '3306:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: 'password'
+            MYSQL_DATABASE: 'lc'
+            MYSQL_USER: 'sail'
+            MYSQL_PASSWORD: 'password'
